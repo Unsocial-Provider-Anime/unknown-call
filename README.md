@@ -1,43 +1,32 @@
-# Unknown Call
+# React + TypeScript + Vite
 
-A call-log analysis application with a React frontend and a Python API for call records and usage analytics.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Tech Stack
+Currently, two official plugins are available:
 
-### Frontend
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- **Language and framework:** TypeScript, React 19
-- **Build and development:** Vite
-- **Routing and server state:** TanStack Router, TanStack Query
-- **UI and visualization:** Material UI, MUI X Charts, MUI X Data Grid, MUI X Date Pickers, Emotion
-- **Forms and validation:** React Hook Form, Zod, `@hookform/resolvers`
-- **Date utilities:** Day.js
-- **Quality and testing:** ESLint, TypeScript, Playwright
+## React Compiler
 
-### Backend
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- **Language and API:** Python 3.14+, FastAPI
-- **Database access:** Supabase Python client for call-record queries and PostgreSQL RPC functions; SQLAlchemy 2.x and Psycopg for PostgreSQL engine/session management
-- **Data and statistical analysis:** Pandas, SciPy, OpenPyXL
-- **Configuration:** python-dotenv
-- **Testing:** pytest, pytest-timeout
+## Expanding the Oxlint configuration
 
-The backend includes migrations for the `call_records` table and PostgreSQL call-volume, call-distribution, and country-code segmentation functions. See [backend/README.md](backend/README.md) for database configuration and lifecycle details.
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-## Development
-
-Start the API from the `backend` directory:
-
-```powershell
-uv sync
-uv run uvicorn app.main:app --reload
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-Start the frontend from the `frontend` directory:
-
-```powershell
-npm install
-npm run dev
-```
-
-The Vite development server proxies `/api` requests to `http://localhost:8000`.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
